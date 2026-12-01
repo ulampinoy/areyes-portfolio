@@ -1,4 +1,4 @@
-{{- $cv := .Site.Data.cv -}}
+{{- $cv := partial "cv-data.html" . -}}
 # {{ $cv.name }}
 
 > {{ $cv.headline }}
@@ -9,7 +9,15 @@ Contact: contact form at https://allanrey.es/#contact · https://allanrey.es · 
 PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 
 ## Experience
-{{ range $cv.works }}
+{{ range where $cv.works "earlier" "!=" true }}
+### {{ .company }} ({{ .period }})
+{{ .about }}
+{{ range .points }}
+- {{ . }}
+{{- end }}
+{{ end }}
+## Earlier work
+{{ range where $cv.works "earlier" true }}
 ### {{ .company }} ({{ .period }})
 {{ .about }}
 {{ range .points }}
@@ -28,7 +36,7 @@ PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 
 ## Languages
 {{ range $cv.languages }}
-- {{ .title }} ({{ .text }})
+- {{ .title }}{{ with .text }} ({{ . }}){{ end }}{{ with .url }} · certificate: {{ . }}{{ end }}
 {{- end }}
 
 ## Case studies

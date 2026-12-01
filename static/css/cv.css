@@ -188,7 +188,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toolchain__label { color: var(--muted); }
 .toolchain__item { position: relative; }
 .toolchain__item + .toolchain__item::before { content: "+"; position: absolute; left: -.68rem; color: var(--accent); }
-.toolchain__item:last-of-type { color: var(--accent); font-weight: 700; }
+.toolchain__item:last-of-type { font-weight: 700; }
 .toolchain__cursor { width: .55em; height: 1.05em; align-self: center; background: var(--accent); margin-left: -.55rem; }
 @media (prefers-reduced-motion: no-preference) {
   .toolchain__item { animation: type-in .01s steps(1) both; animation-delay: calc(1.3s + var(--i) * .28s); }

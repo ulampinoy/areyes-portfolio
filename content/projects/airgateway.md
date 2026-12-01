@@ -50,4 +50,4 @@ The same system scales down to a phone without losing its punch: the headline st
 
 As with most of my work at AirGateway, I took the site from concept to code: research and moodboards (with AI in the loop), the visual system, the components and the front-end build, working closely with the founder and the dev team.
 
-*BookingPad, AirGateway's agent desktop app, launches in December 2026. Its case study will be published here after launch.*
+*BookingPad, AirGateway's agent desktop app, hasn't launched yet. Its case study will be published here after launch.*

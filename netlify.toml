@@ -3,11 +3,12 @@
   publish = "public"
 
 [build.environment]
-  HUGO_VERSION = "0.64.1"
+  # Pinned so local and Netlify builds use the same Hugo. Templates use hugo.Data (Hugo 0.156+).
+  HUGO_VERSION = "0.171.0"
   # The Netlify Server (AI assistant API) requires Node.js 24+
   NODE_VERSION = "24"
 
-# BookingPad case study is unpublished until the product launches (Dec 2026).
+# BookingPad case study is unpublished until the product launches.
 # Temporary (302) so search engines keep the old URL for when it returns.
 [[redirects]]
   from = "/projects/bookingpad/*"
