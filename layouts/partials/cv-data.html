@@ -1,0 +1,6 @@
+{{- /* Returns the CV data file. Hugo 0.156+ removed .Site.Data in favour of hugo.Data;
+       older Hugo (used by some local/agent builds) only has site.Data. */ -}}
+{{- $minor := int (index (split (printf "%s" hugo.Version) ".") 1) -}}
+{{- $cv := dict -}}
+{{- if ge $minor 156 -}}{{- $cv = hugo.Data.cv -}}{{- else -}}{{- $cv = site.Data.cv -}}{{- end -}}
+{{- return $cv -}}

@@ -1,5 +1,5 @@
 {{ define "head" }}
-{{ $cv := .Site.Data.cv }}
+{{ $cv := partial "cv-data.html" . }}
 {{ $works := slice }}
 {{ range $cv.works }}{{ $works = $works | append (dict "@type" "OrganizationRole" "roleName" "Designer" "startDate" .start "memberOf" (dict "@type" "Organization" "name" .company "description" .about)) }}{{ end }}
 {{ $sameAs := slice "https://ulampinoy.com" }}{{ range $cv.contact.social }}{{ $sameAs = $sameAs | append .url }}{{ end }}
@@ -8,14 +8,14 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $cv := .Site.Data.cv }}
+{{ $cv := partial "cv-data.html" . }}
 <article class="sheet" aria-label="Curriculum vitae">
 
   <header class="sheet__head" id="profile">
     <div class="sheet__mark">{{ partial "monogram.html" . }}</div>
     <div class="sheet__intro">
       <h1 class="name" data-decode>{{ $cv.name }}</h1>
-      <p class="lede"><strong>{{ $cv.lede }}</strong> {{ replaceRE `\bAI\b` `<mark class="ai">AI</mark>` $cv.intro | safeHTML }}</p>
+      <p class="lede"><strong>{{ $cv.lede }}</strong> {{ $cv.intro }}</p>
       <p class="toolchain" aria-label="Tools at hand: {{ delimit $cv.toolchain ", " }}">
         <span class="toolchain__label">// any tool at hand</span>
         {{ range $i, $t := $cv.toolchain }}<span class="toolchain__item" style="--i: {{ $i }}">{{ $t }}</span>{{ end }}
@@ -30,7 +30,7 @@
       {{ range $cv.skills }}
       <div class="skill">
         <h3>{{ .title }}</h3>
-        <p>{{ replaceRE `\bAI\b` `<mark class="ai">AI</mark>` .text | safeHTML }}</p>
+        <p>{{ .text }}</p>
       </div>
       {{ end }}
     </section>
@@ -42,7 +42,7 @@
 
     <section class="block" aria-labelledby="h-lang">
       <h2 class="label" id="h-lang">Languages</h2>
-      {{ range $cv.languages }}<p class="small"><strong>{{ .title }}</strong><br>{{ .text }}</p>{{ end }}
+      {{ range $cv.languages }}<p class="small"><strong>{{ .title }}</strong>{{ with .text }}<br>{{ . }}{{ end }}{{ with .url }}<br><a href="{{ . }}" rel="noopener">View certificate</a>{{ end }}</p>{{ end }}
     </section>
 
     <section class="block" id="contact" aria-labelledby="h-contact">
@@ -58,33 +58,21 @@
 
   <section class="sheet__main" aria-labelledby="h-works">
     <h2 class="label" id="h-works">Recent works</h2>
+    {{ $recent := where $cv.works "earlier" "!=" true }}
+    {{ $earlier := where $cv.works "earlier" true }}
     <ol class="works">
-      {{ range $cv.works }}
-      <li class="work" id="{{ .id }}">
-        <h3 class="work__company">{{ .company }}</h3>
-        <p class="work__period">{{ .period }}</p>
-        <ul class="work__points">
-          {{ range .points }}<li>{{ replaceRE `\bAI\b` `<mark class="ai">AI</mark>` . | safeHTML }}</li>{{ end }}
-        </ul>
-        <p class="work__about">{{ .about }}</p>
-        {{ with .featured }}
-        <a class="feature" href="{{ .url }}">
-          <span class="feature__body">
-            <span class="feature__label">{{ .label }}</span>
-            <span class="feature__title">{{ .title }}</span>
-            <span class="feature__text">{{ .text }}</span>
-            <span class="feature__more">read the case study <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
-        {{ end }}
-        {{ with .cases }}
-        <p class="work__cases">
-          {{ range . }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .label }} <span aria-hidden="true">{{ if hasPrefix .url "http" }}↗{{ else }}→{{ end }}</span></a>{{ end }}
-        </p>
-        {{ end }}
-      </li>
+      {{ range $recent }}
+{{ partial "work.html" . }}
       {{ end }}
     </ol>
+    {{ with $earlier }}
+    <h2 class="label" id="h-earlier">Earlier work</h2>
+    <ol class="works" aria-labelledby="h-earlier" style="counter-reset: work {{ len $recent }}">
+      {{ range . }}
+{{ partial "work.html" . }}
+      {{ end }}
+    </ol>
+    {{ end }}
 
     <aside class="cta" aria-label="Ask the AI assistant">
       <p class="label">Still curious?</p>

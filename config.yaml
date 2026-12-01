@@ -1,9 +1,9 @@
 title: Allan Reyes — Designer and visual director
 baseURL: https://allanrey.es/
-languageCode: en
+locale: en
 params:
   description: >-
-    Allan Reyes, designer and visual director. 20 years across brand, visual identity,
+    Allan Reyes, designer and visual director. 18 years across brand, visual identity,
     marketing and digital product — from concept to code, with AI as part of the creative process.
   accent: '#4A6DA7'
 outputFormats:
@@ -19,4 +19,3 @@ outputs:
 disableKinds:
   - RSS
   - taxonomy
-  - taxonomyTerm
