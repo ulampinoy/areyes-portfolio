@@ -1,0 +1,88 @@
+{{- /*
+  Returns the CV for a page: the master data/cv.json, with the page's `cv:` front
+  matter applied on top. The homepage has no overrides, so it gets the master CV.
+
+  Overrides (all optional), see content/for/example.md:
+    role, headline, lede, intro, profile  replace the text
+    focus: [tag, …]       show only bullets with these tags, ordered by tag priority
+    max_points: n         cap the bullets per role
+    works: [id, …]        roles in "Recent works", in this order (others hidden)
+    earlier: [id, …]      roles in "Earlier work", in this order
+    skills: [id | {id, title, text}, …]  skill groups to show, in this order
+    featured: false | {work, label, title, text, url}  feature card to show
+
+  Bullets marked "extra": true in cv.json only appear when a variant's focus matches them.
+*/ -}}
+{{- $cv := partial "cv-data.html" . -}}
+{{- $v := dict -}}
+{{- with .Params.cv }}{{ $v = . }}{{ end -}}
+
+{{- /* Text */ -}}
+{{- range $k := slice "role" "headline" "lede" "intro" "profile" -}}
+  {{- with index $v $k }}{{ $cv = merge $cv (dict $k .) }}{{ end -}}
+{{- end -}}
+
+{{- $focus := $v.focus | default slice -}}
+{{- $max := int ($v.max_points | default 0) -}}
+{{- $featured := index $v "featured" -}}
+{{- $hasFeatured := isset $v "featured" -}}
+
+{{- /* Pick and order a role's bullets */ -}}
+{{- $prep := dict -}}
+{{- range $cv.works -}}
+  {{- $w := . -}}
+  {{- $picked := slice -}}
+  {{- if $focus -}}
+    {{- $seen := slice -}}
+    {{- range $t := $focus -}}
+      {{- range $i, $p := $w.points -}}
+        {{- if and (in ($p.tags | default slice) $t) (not (in $seen $i)) -}}
+          {{- $seen = $seen | append $i -}}
+          {{- $picked = $picked | append $p -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* No focus, or nothing in this role matched: the role's standard bullets */ -}}
+  {{- if not $picked }}{{ $picked = where $w.points "extra" "!=" true }}{{ end -}}
+  {{- if gt $max 0 }}{{ $picked = first $max $picked }}{{ end -}}
+  {{- $nw := merge $w (dict "points" $picked) -}}
+  {{- if $hasFeatured -}}
+    {{- if and (reflect.IsMap $featured) (eq $featured.work $w.id) -}}
+      {{- $nw = merge $nw (dict "featured" (dict "label" ($featured.label | default "Featured") "title" $featured.title "text" $featured.text "url" $featured.url)) -}}
+    {{- else -}}
+      {{- $nw = merge $nw (dict "featured" false) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $prep = merge $prep (dict $w.id $nw) -}}
+{{- end -}}
+
+{{- /* Choose and order roles */ -}}
+{{- $works := slice -}}
+{{- if $v.works -}}
+  {{- range $v.works }}{{ with index $prep . }}{{ $works = $works | append (merge . (dict "earlier" false)) }}{{ else }}{{ warnf "CV variant %q: unknown role %q in works" $.RelPermalink . }}{{ end }}{{ end -}}
+  {{- range $v.earlier }}{{ with index $prep . }}{{ $works = $works | append (merge . (dict "earlier" true)) }}{{ else }}{{ warnf "CV variant %q: unknown role %q in earlier" $.RelPermalink . }}{{ end }}{{ end -}}
+{{- else -}}
+  {{- range $cv.works }}{{ $works = $works | append (index $prep .id) }}{{ end -}}
+{{- end -}}
+{{- $cv = merge $cv (dict "works" $works) -}}
+
+{{- /* Choose and order skill groups, optionally retitled */ -}}
+{{- with $v.skills -}}
+  {{- $skills := slice -}}
+  {{- range . -}}
+    {{- $id := . }}{{ $over := dict -}}
+    {{- if reflect.IsMap . }}{{ $id = .id }}{{ $over = . }}{{ end -}}
+    {{- with where $cv.skills "id" $id -}}
+      {{- $s := index . 0 -}}
+      {{- with $over.title }}{{ $s = merge $s (dict "title" .) }}{{ end -}}
+      {{- with $over.text }}{{ $s = merge $s (dict "text" .) }}{{ end -}}
+      {{- $skills = $skills | append $s -}}
+    {{- else -}}
+      {{- warnf "CV variant %q: unknown skill %q" $.RelPermalink $id -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $cv = merge $cv (dict "skills" $skills) -}}
+{{- end -}}
+
+{{- return $cv -}}

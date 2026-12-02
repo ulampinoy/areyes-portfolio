@@ -1,0 +1,85 @@
+{{- /* The one-page CV. Context: dict "cv" (from cv-variant.html) "page" (the page) "note" (optional HTML shown above the sheet, not printed) "for" (optional company name for the note) */ -}}
+{{ $cv := .cv }}{{ $page := .page }}
+{{ $pdf := partial "cv-pdf-url.html" $page }}
+{{ with .note }}
+<aside class="note" aria-labelledby="h-note">
+  <p class="label" id="h-note">{{ with $.for }}A note for {{ . }}{{ else }}A note{{ end }}</p>
+  <div class="note__body">{{ . }}</div>
+</aside>
+{{ end }}
+<article class="sheet" aria-label="Curriculum vitae">
+
+  <header class="sheet__head" id="profile">
+    <div class="sheet__mark">{{ partial "monogram.html" $page }}</div>
+    <div class="sheet__intro">
+      <h1 class="name" data-decode>{{ $cv.name }}</h1>
+      <p class="lede"><strong>{{ $cv.lede }}</strong> {{ $cv.intro }}</p>
+      <p class="toolchain" aria-label="Tools at hand: {{ delimit $cv.toolchain ", " }}">
+        <span class="toolchain__label">// any tool at hand</span>
+        {{ range $i, $t := $cv.toolchain }}<span class="toolchain__item" style="--i: {{ $i }}">{{ $t }}</span>{{ end }}
+        <span class="toolchain__cursor" aria-hidden="true"></span>
+      </p>
+    </div>
+  </header>
+
+  <aside class="sheet__side" aria-label="Skills, education, languages and contact">
+    <section class="block" aria-labelledby="h-skills">
+      <h2 class="label" id="h-skills">Skill set &amp; tool kit</h2>
+      {{ range $cv.skills }}
+      <div class="skill">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </section>
+
+    <section class="block" aria-labelledby="h-edu">
+      <h2 class="label" id="h-edu">Education</h2>
+      {{ range $cv.education }}<p class="small"><strong>{{ .title }}</strong><br>{{ .school }}</p>{{ end }}
+    </section>
+
+    <section class="block" aria-labelledby="h-lang">
+      <h2 class="label" id="h-lang">Languages</h2>
+      {{ range $cv.languages }}<p class="small"><strong>{{ .title }}</strong>{{ with .text }}<br>{{ . }}{{ end }}{{ with .url }}<br><a href="{{ . }}" rel="noopener">View certificate</a>{{ end }}</p>{{ end }}
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="h-contact">
+      <h2 class="label" id="h-contact">Contact me</h2>
+      <p class="small">Got a project or a role in mind? Send me a message.</p>
+      <p class="contact-cta"><button type="button" class="button" data-contact aria-haspopup="dialog">contact me <span aria-hidden="true">→</span></button></p>
+      <p class="small contact">
+        {{ range $cv.contact.sites }}<a href="{{ .url }}">{{ .label }}</a><br>{{ end }}
+        {{ range $cv.contact.social }}<a href="{{ .url }}" rel="me">{{ .label }}</a><br>{{ end }}
+      </p>
+    </section>
+  </aside>
+
+  <section class="sheet__main" aria-labelledby="h-works">
+    <h2 class="label" id="h-works">Recent works</h2>
+    {{ $recent := where $cv.works "earlier" "!=" true }}
+    {{ $earlier := where $cv.works "earlier" true }}
+    <ol class="works">
+      {{ range $recent }}
+{{ partial "work.html" . }}
+      {{ end }}
+    </ol>
+    {{ with $earlier }}
+    <h2 class="label" id="h-earlier">Earlier work</h2>
+    <ol class="works" aria-labelledby="h-earlier" style="counter-reset: work {{ len $recent }}">
+      {{ range . }}
+{{ partial "work.html" . }}
+      {{ end }}
+    </ol>
+    {{ end }}
+
+    <aside class="cta" aria-label="Ask the AI assistant">
+      <p class="label">Still curious?</p>
+      <p>This CV can answer questions. Try it with a job description: it'll tell you where Allan fits and where he doesn't.</p>
+      <div class="cta__actions">
+      <button type="button" class="button" data-ask>ask my cv <kbd aria-hidden="true">⌘K</kbd></button>
+      <a class="button button--ghost" href="{{ $pdf }}" download="Allan-Reyes-CV.pdf">download pdf ↓</a>
+      </div>
+    </aside>
+  </section>
+
+</article>

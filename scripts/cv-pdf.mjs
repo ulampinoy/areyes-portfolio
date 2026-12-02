@@ -1,20 +1,39 @@
 // Prints the CV page to the downloadable PDF, using the page's own print styles,
 // so the PDF always matches what's on allanrey.es.
 //
-//   hugo server                              # in another terminal
+//   hugo server                              # in another terminal (add -D to include drafts)
 //   npm i --no-save playwright && npx playwright install chromium
-//   node scripts/cv-pdf.mjs [url] [output]
+//   node scripts/cv-pdf.mjs                  # master CV → static/cv/Allan-Reyes-CV.pdf
+//   node scripts/cv-pdf.mjs <slug>           # tailored CV /for/<slug>/ → static/cv/for/<slug>.pdf
+//   node scripts/cv-pdf.mjs [url] [output]   # any page, any file
 //
-// Defaults: http://localhost:1313/ → static/cv/Allan-Reyes-CV.pdf
+// Set HUGO_URL to use a server other than http://localhost:1313.
+import { mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { chromium } from 'playwright'
 
-const url = process.argv[2] ?? 'http://localhost:1313/'
-const out = process.argv[3] ?? new URL('../static/cv/Allan-Reyes-CV.pdf', import.meta.url).pathname
+const base = (process.env.HUGO_URL ?? 'http://localhost:1313').replace(/\/$/, '')
+const arg = process.argv[2]
+const isSlug = arg && !/^https?:\/\//.test(arg)
+if (isSlug && !/^[a-z0-9][a-z0-9-]*$/.test(arg)) {
+  console.error(`"${arg}" isn't a URL or a slug (the file name in content/for/, without .md)`)
+  process.exit(1)
+}
+const url = isSlug ? `${base}/for/${arg}/` : (arg ?? `${base}/`)
+const out =
+  process.argv[3] ??
+  new URL(isSlug ? `../static/cv/for/${arg}.pdf` : '../static/cv/Allan-Reyes-CV.pdf', import.meta.url).pathname
+mkdirSync(dirname(out), { recursive: true })
 
 const browser = await chromium.launch()
 // Light theme and no motion, so the name isn't caught mid-animation
 const page = await browser.newPage({ colorScheme: 'light', reducedMotion: 'reduce' })
-await page.goto(url, { waitUntil: 'networkidle' })
+const res = await page.goto(url, { waitUntil: 'networkidle' })
+if (!res?.ok()) {
+  console.error(`${url} returned ${res?.status()}. Is hugo server running (with -D for drafts)?`)
+  await browser.close()
+  process.exit(1)
+}
 await page.emulateMedia({ media: 'print' })
 await page.evaluate(() => document.fonts.ready)
 

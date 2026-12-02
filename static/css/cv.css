@@ -158,6 +158,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet__mark { width: min(10rem, 100%); padding-top: .4rem; }
 .sheet__intro { max-width: 44rem; }
 
+/* Cover note on a tailored CV (screen only) */
+.note {
+  max-width: var(--maxw); margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+.note .label { margin-bottom: .6rem; }
+.note__body {
+  padding: 1.1rem 1.3rem; border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-soft), transparent 80%);
+  font-size: .86rem; color: var(--ink-2); max-width: 44rem; text-wrap: pretty;
+}
+.note__body > * + * { margin-top: .7rem; }
+.note + .sheet { padding-top: clamp(1.5rem, 4vw, 3rem); }
+@media print { .note { display: none !important; } }
+
 /* Monogram: drawn as a line, then filled */
 .monogram { width: 100%; height: auto; overflow: visible; }
 .monogram path {

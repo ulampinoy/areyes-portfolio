@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}</title>
+  <title>{{ if or .IsHome (eq .Section "for") }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}</title>
   {{ $desc := .Site.Params.description }}{{ with .Params.subtitle }}{{ $desc = . }}{{ end }}
   <meta name="description" content="{{ trim ($desc | plainify) " \n" }}">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}">
+  <meta property="og:title" content="{{ if or .IsHome (eq .Section "for") }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}">
   <meta property="og:description" content="{{ trim ($desc | plainify) " \n" }}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{{ .Permalink }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="alternate" type="text/plain" title="CV for language models" href="{{ "llms.txt" | relURL }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&display=swap">
-  <link rel="stylesheet" href="{{ "css/cv.css" | relURL }}?v=2026.11">
+  <link rel="stylesheet" href="{{ "css/cv.css" | relURL }}?v=2026.12">
   <script>
     /* Apply the stored theme before first paint */
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -30,7 +31,7 @@
   </script>
   {{ block "head" . }}{{ end }}
 </head>
-<body class="{{ if .IsHome }}is-home{{ else }}is-inner{{ end }}">
+<body class="{{ if or .IsHome (eq .Section "for") }}is-home{{ else }}is-inner{{ end }}">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
@@ -42,7 +43,7 @@
     <ul class="toolbar__links">
       <li><a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>cv</a></li>
       <li><a href="{{ "portfolio/" | relURL }}"{{ if or (eq .Section "portfolio") (eq .Section "projects") }} aria-current="page"{{ end }}>work</a></li>
-      <li><a href="{{ "cv/Allan-Reyes-CV.pdf" | relURL }}" download>pdf<span aria-hidden="true">&nbsp;↓</span></a></li>
+      <li><a href="{{ partial "cv-pdf-url.html" . }}" download="Allan-Reyes-CV.pdf">pdf<span aria-hidden="true">&nbsp;↓</span></a></li>
       <li>
         <button class="ask-trigger" type="button" data-ask aria-haspopup="dialog">
           <span class="ask-trigger__dot" aria-hidden="true"></span>ask my cv

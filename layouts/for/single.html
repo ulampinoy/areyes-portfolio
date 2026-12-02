@@ -1,0 +1,9 @@
+{{- /* A CV tailored to one job: the master CV with this page's `cv:` front matter on top.
+       The page body (if any) is shown as a cover note above the CV, on screen only. */ -}}
+{{ define "head" }}
+{{ partial "cv-jsonld.html" (partial "cv-variant.html" .) }}
+{{ end }}
+
+{{ define "main" }}
+{{ partial "cv-sheet.html" (dict "cv" (partial "cv-variant.html" .) "page" . "note" (cond (gt (len (trim .Content " \n")) 0) .Content "") "for" .Params.company) }}
+{{ end }}
