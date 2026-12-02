@@ -5,6 +5,7 @@
 //   npm i --no-save playwright && npx playwright install chromium
 //   node scripts/cv-pdf.mjs                  # master CV → static/cv/Allan-Reyes-CV.pdf
 //   node scripts/cv-pdf.mjs <slug>           # tailored CV /for/<slug>/ → static/cv/for/<slug>.pdf
+//                                            # (<slug> is the random key in the file's `slug:`)
 //   node scripts/cv-pdf.mjs [url] [output]   # any page, any file
 //
 // Set HUGO_URL to use a server other than http://localhost:1313.
@@ -16,7 +17,7 @@ const base = (process.env.HUGO_URL ?? 'http://localhost:1313').replace(/\/$/, ''
 const arg = process.argv[2]
 const isSlug = arg && !/^https?:\/\//.test(arg)
 if (isSlug && !/^[a-z0-9][a-z0-9-]*$/.test(arg)) {
-  console.error(`"${arg}" isn't a URL or a slug (the file name in content/for/, without .md)`)
+  console.error(`"${arg}" isn't a URL or a slug (the slug: key of a file in content/for/)`)
   process.exit(1)
 }
 const url = isSlug ? `${base}/for/${arg}/` : (arg ?? `${base}/`)

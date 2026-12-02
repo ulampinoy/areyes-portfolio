@@ -8,10 +8,14 @@ One-page CV and portfolio, built with Hugo and deployed on Netlify.
 
 ## Tailored CVs
 
-You can publish a version of the CV aimed at one job, at `/for/<name>/`, with its own PDF.
-These pages are unlisted. Nothing links to them, they aren't in the sitemap, and search
-engines are told not to index them. Anyone with the link can still open one, though, so
-use a file name that's hard to guess.
+You can publish a version of the CV aimed at one job, at a private link like
+`/for/3f9a1c07be52d84e6a10/`, with its own PDF. The link is a random key (the file's `slug:`),
+so it doesn't reveal the company, a bit like sharing an unlisted photo album. These pages are
+unlisted: nothing links to them, they aren't in the sitemap, and search engines are told not
+to index them. Anyone with the link can still open one.
+
+This repository is public, so the files in `content/for/` (and the company names in them)
+can be read on GitHub. The random link keeps the company out of the URL you share.
 
 ### 1. Keep the master CV complete
 
@@ -23,7 +27,7 @@ Each bullet in `data/cv.json` has tags, for example:
 
 Tags in use: `brand`, `visual-direction`, `strategy`, `marketing`, `social`, `content`, `events`,
 `product`, `ux`, `ui`, `mobile`, `design-system`, `front-end`, `web`, `ai`, `illustration`,
-`photo-video`, `leadership`. Add new ones whenever you need them.
+`photo-video`, `leadership`, `mentoring`, `research`. Add new ones whenever you need them.
 
 Write more bullets than any single CV needs. A bullet with `"extra": true` stays off the
 homepage and only shows on tailored CVs whose `focus` matches one of its tags. Each skill
@@ -31,11 +35,12 @@ group also has an `id` (`figma-code`, `ai`, `brand`, `photo-video`, `earlier-too
 
 ### 2. Add a file for the job
 
-Copy `content/for/example.md` to `content/for/<company-role-random>.md`, set `draft: false`,
+Copy `content/for/example.md` to `content/for/<company-role>.md`, give it a new random `slug`, set `draft: false`,
 and edit the `cv:` block. Everything in it is optional; whatever you leave out comes from the master CV.
 
 | Key | What it does |
 | --- | --- |
+| `slug` (top level, not under `cv:`) | The random key in the link and PDF name. Make one with `node -e "console.log(require('crypto').randomBytes(10).toString('hex'))"` |
 | `role`, `headline`, `lede`, `intro`, `profile` | Replace the text |
 | `focus: [tag, …]` | Show only bullets with these tags, highest priority first. A role with no matching bullet keeps its standard ones |
 | `max_points: n` | Cap the bullets per role |
@@ -53,7 +58,7 @@ Mirror the job ad's wording, but only to describe things you've actually done.
 ```sh
 hugo server -D            # in another terminal
 npm i --no-save playwright && npx playwright install chromium
-node scripts/cv-pdf.mjs <name>     # → static/cv/for/<name>.pdf
+node scripts/cv-pdf.mjs <slug>     # → static/cv/for/<slug>.pdf
 ```
 
 Once that file exists, the page's "pdf" links point to it. Until then they point to the master PDF.
@@ -66,7 +71,7 @@ Delete the `.md` file and its PDF. To send old links somewhere useful, add a red
 
 ```toml
 [[redirects]]
-  from = "/for/<name>/*"
+  from = "/for/<slug>/*"
   to = "/"
   status = 301
 ```
