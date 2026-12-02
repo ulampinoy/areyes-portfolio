@@ -13,7 +13,7 @@ PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 ### {{ .company }} ({{ .period }})
 {{ .about }}
 {{ range .points }}
-- {{ . }}
+- {{ .text }}
 {{- end }}
 {{ end }}
 ## Earlier work
@@ -21,7 +21,7 @@ PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 ### {{ .company }} ({{ .period }})
 {{ .about }}
 {{ range .points }}
-- {{ . }}
+- {{ .text }}
 {{- end }}
 {{ end }}
 ## Skills

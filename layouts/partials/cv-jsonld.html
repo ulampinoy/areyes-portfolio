@@ -1,0 +1,7 @@
+{{- /* schema.org Person for a CV. Context: the CV dict from cv-variant.html. */ -}}
+{{ $cv := . }}
+{{ $works := slice }}
+{{ range $cv.works }}{{ $works = $works | append (dict "@type" "OrganizationRole" "roleName" "Designer" "startDate" .start "memberOf" (dict "@type" "Organization" "name" .company "description" .about)) }}{{ end }}
+{{ $sameAs := slice "https://ulampinoy.com" }}{{ range $cv.contact.social }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{ $ld := dict "@context" "https://schema.org" "@type" "Person" "name" $cv.name "jobTitle" $cv.role "description" $cv.profile "url" "https://allanrey.es" "sameAs" $sameAs "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Lyceum Northwestern University") "knowsAbout" (slice "Brand identity" "Visual direction" "Product design" "UI design systems" "Front-end development" "Photography" "Video production" "AI-assisted design") "hasOccupation" (dict "@type" "Occupation" "name" "Designer and visual director") "worksFor" (dict "@type" "Organization" "name" "AirGateway") }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

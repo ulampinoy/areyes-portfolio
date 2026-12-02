@@ -1,0 +1,8 @@
+{{- /* PDF for a page: a tailored CV uses static/cv/for/<slug>.pdf once it's been
+       generated (node scripts/cv-pdf.mjs <slug>); everything else gets the master PDF. */ -}}
+{{- $url := "cv/Allan-Reyes-CV.pdf" | relURL -}}
+{{- if and (eq .Section "for") .File -}}
+  {{- $file := printf "cv/for/%s.pdf" .File.ContentBaseName -}}
+  {{- if fileExists (printf "static/%s" $file) }}{{ $url = $file | relURL }}{{ end -}}
+{{- end -}}
+{{- return $url -}}

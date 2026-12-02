@@ -2,7 +2,7 @@
   <h3 class="work__company">{{ .company }}</h3>
   <p class="work__period">{{ .period }}</p>
   <ul class="work__points">
-    {{ range .points }}<li>{{ . }}</li>{{ end }}
+    {{ range .points }}<li>{{ .text }}</li>{{ end }}
   </ul>
   <p class="work__about">{{ .about }}</p>
   {{ with .featured }}

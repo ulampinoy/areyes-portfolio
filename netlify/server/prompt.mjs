@@ -16,7 +16,7 @@ const CASE_STUDIES = {
 }
 
 export function buildSystemPrompt() {
-  const role = (w) => `### ${w.company} (${w.period})\n${w.about}\n${w.points.map((p) => `- ${p}`).join('\n')}`
+  const role = (w) => `### ${w.company} (${w.period})\n${w.about}\n${w.points.map((p) => `- ${p.text ?? p}`).join('\n')}`
   const works = cv.works.filter((w) => !w.earlier).map(role).join('\n\n')
   const earlier = cv.works.filter((w) => w.earlier).map(role).join('\n\n')
   const skills = cv.skills.map((s) => `- ${s.title}: ${s.text}`).join('\n')

@@ -5,41 +5,67 @@
   "lede": "Designer and visual director.",
   "intro": "18 years across brand, visual identity, marketing and digital product. I take a brief to a visual direction and carry it through to production, from concept to code, with AI as part of my creative process.",
   "profile": "Designer with 18 years of experience across brand, visual identity, marketing and digital product. I take a brief to a visual direction and carry it through to production, from concept to code. I run Ulam Pinoy, a food channel and website with 66.4K subscribers and 11.3M views. AI is part of my creative process, from research and moodboards to design systems and event production.",
-  "toolchain": ["pencil", "camera", "Figma", "code", "AI"],
+  "toolchain": [
+    "pencil",
+    "camera",
+    "Figma",
+    "code",
+    "AI"
+  ],
   "contact": {
     "sites": [
-      { "label": "allanrey.es", "url": "https://allanrey.es" },
-      { "label": "ulampinoy.com", "url": "https://ulampinoy.com" }
+      {
+        "label": "allanrey.es",
+        "url": "https://allanrey.es"
+      },
+      {
+        "label": "ulampinoy.com",
+        "url": "https://ulampinoy.com"
+      }
     ],
     "social": [
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/allanreyes/" },
-      { "label": "Instagram", "url": "https://www.instagram.com/ulampinoy/" }
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/allanreyes/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/ulampinoy/"
+      }
     ]
   },
   "skills": [
     {
+      "id": "figma-code",
       "title": "Figma and code",
       "text": "Figma since its early days, exploring Figma Weave. Framer. HTML, CSS, JavaScript. Git, VS Code, IntelliJ IDEA"
     },
     {
+      "id": "ai",
       "title": "AI",
       "text": "Claude, Gemini, Figma AI and Netlify Agent Runners, for research, moodboards, color science, design systems and event production"
     },
     {
+      "id": "brand",
       "title": "Brand and visual direction",
       "text": "Visual identity, campaign and marketing design, photography and video direction, illustration, print (InDesign, Illustrator, Photoshop)"
     },
     {
+      "id": "photo-video",
       "title": "Photo and video",
       "text": "Lightroom, Final Cut Pro, DaVinci Resolve, Screenflow"
     },
     {
+      "id": "earlier-tools",
       "title": "Earlier tools",
       "text": "Sketch, Adobe XD, Principle, Zeplin"
     }
   ],
   "education": [
-    { "title": "B.S. Computer Science", "school": "Lyceum Northwestern University" }
+    {
+      "title": "B.S. Computer Science",
+      "school": "Lyceum Northwestern University"
+    }
   ],
   "languages": [
     {
@@ -47,8 +73,14 @@
       "text": "",
       "url": "https://cert.efset.org/YLATk6"
     },
-    { "title": "Spanish: Intermediate", "text": "" },
-    { "title": "Tagalog: Native", "text": "" }
+    {
+      "title": "Spanish: Intermediate",
+      "text": ""
+    },
+    {
+      "title": "Tagalog: Native",
+      "text": ""
+    }
   ],
   "works": [
     {
@@ -58,11 +90,48 @@
       "start": "2021-06",
       "about": "Next-generation travel distribution service offering real-time content from 40+ NDC and low-cost airlines.",
       "points": [
-        "Led the redesign of the official website, airgateway.com: positioning, visual direction, design system and front-end, designed and built in code.",
-        "Full-stack design across brand, marketing and implementation, including campaign materials for conferences and social media.",
-        "Use AI for research, moodboards, color science and design system work, and to build the company's event stand.",
-        "Defined, designed and built BookingPad, the company's NDC-ready travel agent app.",
-        "Improve user flows on the partner self-serve web app, working directly with the founder and the dev team."
+        {
+          "text": "Led the redesign of the official website, airgateway.com: positioning, visual direction, design system and front-end, designed and built in code.",
+          "tags": [
+            "brand",
+            "visual-direction",
+            "web",
+            "design-system",
+            "front-end"
+          ]
+        },
+        {
+          "text": "Full-stack design across brand, marketing and implementation, including campaign materials for conferences and social media.",
+          "tags": [
+            "brand",
+            "marketing",
+            "events",
+            "social"
+          ]
+        },
+        {
+          "text": "Use AI for research, moodboards, color science and design system work, and to build the company's event stand.",
+          "tags": [
+            "ai",
+            "design-system",
+            "events"
+          ]
+        },
+        {
+          "text": "Defined, designed and built BookingPad, the company's NDC-ready travel agent app.",
+          "tags": [
+            "product",
+            "ux",
+            "ui"
+          ]
+        },
+        {
+          "text": "Improve user flows on the partner self-serve web app, working directly with the founder and the dev team.",
+          "tags": [
+            "product",
+            "ux"
+          ]
+        }
       ],
       "ai": true,
       "featured": {
@@ -72,7 +141,10 @@
         "url": "/projects/airgateway/"
       },
       "cases": [
-        { "label": "airgateway.com", "url": "https://airgateway.com/" }
+        {
+          "label": "airgateway.com",
+          "url": "https://airgateway.com/"
+        }
       ]
     },
     {
@@ -82,11 +154,44 @@
       "start": "2021-06",
       "about": "Leading super app for food and product shopping and delivery in Gibraltar.",
       "points": [
-        "Full-stack design across brand, marketing and implementation.",
-        "Helped define the rebranding strategy.",
-        "Used AI in social media marketing campaigns.",
-        "Designed and prototyped the native iOS and Android apps for stores and end users, and built a bespoke back-office web app with the dev team.",
-        "Developed a Figma design component system."
+        {
+          "text": "Full-stack design across brand, marketing and implementation.",
+          "tags": [
+            "brand",
+            "marketing"
+          ]
+        },
+        {
+          "text": "Helped define the rebranding strategy.",
+          "tags": [
+            "brand",
+            "strategy"
+          ]
+        },
+        {
+          "text": "Used AI in social media marketing campaigns.",
+          "tags": [
+            "ai",
+            "marketing",
+            "social"
+          ]
+        },
+        {
+          "text": "Designed and prototyped the native iOS and Android apps for stores and end users, and built a bespoke back-office web app with the dev team.",
+          "tags": [
+            "product",
+            "ux",
+            "ui",
+            "mobile"
+          ]
+        },
+        {
+          "text": "Developed a Figma design component system.",
+          "tags": [
+            "design-system",
+            "ui"
+          ]
+        }
       ],
       "ai": true,
       "cases": []
@@ -98,12 +203,35 @@
       "start": "2011-10",
       "about": "Own food channel and website: 66.4K YouTube subscribers, 11.3M views.",
       "points": [
-        "Complete visual design, branding, web design, photography, video production, illustration, icon design and copywriting.",
-        "Create and manage social media marketing campaigns across YouTube, Instagram, Facebook and TikTok."
+        {
+          "text": "Complete visual design, branding, web design, photography, video production, illustration, icon design and copywriting.",
+          "tags": [
+            "brand",
+            "visual-direction",
+            "web",
+            "photo-video",
+            "illustration",
+            "content"
+          ]
+        },
+        {
+          "text": "Create and manage social media marketing campaigns across YouTube, Instagram, Facebook and TikTok.",
+          "tags": [
+            "marketing",
+            "social",
+            "content"
+          ]
+        }
       ],
       "cases": [
-        { "label": "Case study", "url": "/projects/ulampinoy/" },
-        { "label": "ulampinoy.com", "url": "https://ulampinoy.com" }
+        {
+          "label": "Case study",
+          "url": "/projects/ulampinoy/"
+        },
+        {
+          "label": "ulampinoy.com",
+          "url": "https://ulampinoy.com"
+        }
       ]
     },
     {
@@ -113,7 +241,15 @@
       "start": "2020-10",
       "about": "Paid search automation software for Google Ads and Microsoft Advertising.",
       "points": [
-        "Improved and tested web app user flows; built a Figma component system and a living UI pattern library with the dev team."
+        {
+          "text": "Improved and tested web app user flows; built a Figma component system and a living UI pattern library with the dev team.",
+          "tags": [
+            "product",
+            "ux",
+            "ui",
+            "design-system"
+          ]
+        }
       ],
       "cases": []
     },
@@ -124,12 +260,31 @@
       "start": "2017-06",
       "about": "TheMotion: automatic production of video ads at scale; the first Spanish company to become a Facebook Marketing and Instagram Partner in the Creative Platforms category.",
       "points": [
-        "Turned a command-line-only API product into a self-serve web app for creating video ads and launching campaigns.",
-        "Designed back-office tools for operations and API integrations, and built a design system with a living UI pattern library, implemented in code."
+        {
+          "text": "Turned a command-line-only API product into a self-serve web app for creating video ads and launching campaigns.",
+          "tags": [
+            "product",
+            "ux"
+          ]
+        },
+        {
+          "text": "Designed back-office tools for operations and API integrations, and built a design system with a living UI pattern library, implemented in code.",
+          "tags": [
+            "product",
+            "design-system",
+            "front-end"
+          ]
+        }
       ],
       "cases": [
-        { "label": "TheMotion", "url": "/projects/themotion/" },
-        { "label": "AdGoClick", "url": "/projects/adgoclick/" }
+        {
+          "label": "TheMotion",
+          "url": "/projects/themotion/"
+        },
+        {
+          "label": "AdGoClick",
+          "url": "/projects/adgoclick/"
+        }
       ]
     },
     {
@@ -139,11 +294,36 @@
       "start": "2014-03",
       "about": "Online comparison, booking and management service for shipping.",
       "points": [
-        "Hired as the first product designer. Created the brand and the UI design system.",
-        "Designed and implemented the complete UX/UI for the consumer site (packlink.com) and the business app (Packlink Pro).",
-        "Helped the founders recruit and structure the product team."
+        {
+          "text": "Hired as the first product designer. Created the brand and the UI design system.",
+          "tags": [
+            "brand",
+            "design-system",
+            "product"
+          ]
+        },
+        {
+          "text": "Designed and implemented the complete UX/UI for the consumer site (packlink.com) and the business app (Packlink Pro).",
+          "tags": [
+            "product",
+            "ux",
+            "ui",
+            "front-end"
+          ]
+        },
+        {
+          "text": "Helped the founders recruit and structure the product team.",
+          "tags": [
+            "leadership"
+          ]
+        }
       ],
-      "cases": [{ "label": "Case study", "url": "/projects/packlink/" }]
+      "cases": [
+        {
+          "label": "Case study",
+          "url": "/projects/packlink/"
+        }
+      ]
     },
     {
       "id": "webpop",
@@ -153,9 +333,24 @@
       "earlier": true,
       "about": "Cloud CMS and hosting for custom websites; the precursor to Netlify.",
       "points": [
-        "Creative direction, brand and marketing design, UI/UX design and front-end coding (HTML and CSS)."
+        {
+          "text": "Creative direction, brand and marketing design, UI/UX design and front-end coding (HTML and CSS).",
+          "tags": [
+            "visual-direction",
+            "brand",
+            "marketing",
+            "ux",
+            "ui",
+            "front-end"
+          ]
+        }
       ],
-      "cases": [{ "label": "Case study", "url": "/projects/webpop/" }]
+      "cases": [
+        {
+          "label": "Case study",
+          "url": "/projects/webpop/"
+        }
+      ]
     },
     {
       "id": "domestika",
@@ -165,10 +360,30 @@
       "earlier": true,
       "about": "Largest Spanish-speaking community for creative professionals.",
       "points": [
-        "Complete redesign of domestika.org: prototypes, illustrations, icons and hand-coded front-end HTML and CSS.",
-        "Designed and implemented some of the annual websites for MADinSpain, its yearly global event."
+        {
+          "text": "Complete redesign of domestika.org: prototypes, illustrations, icons and hand-coded front-end HTML and CSS.",
+          "tags": [
+            "web",
+            "ui",
+            "illustration",
+            "front-end"
+          ]
+        },
+        {
+          "text": "Designed and implemented some of the annual websites for MADinSpain, its yearly global event.",
+          "tags": [
+            "web",
+            "events",
+            "front-end"
+          ]
+        }
       ],
-      "cases": [{ "label": "Case study", "url": "/projects/domestika/" }]
+      "cases": [
+        {
+          "label": "Case study",
+          "url": "/projects/domestika/"
+        }
+      ]
     },
     {
       "id": "marketgoo",
@@ -178,9 +393,23 @@
       "earlier": true,
       "about": "Do-it-yourself online marketing web app for small businesses.",
       "points": [
-        "Complete visual design of the website and app UI, including illustrations, custom icons, screencast demo and photography. Responsive front-end built with Zurb Foundation."
+        {
+          "text": "Complete visual design of the website and app UI, including illustrations, custom icons, screencast demo and photography. Responsive front-end built with Zurb Foundation.",
+          "tags": [
+            "ui",
+            "illustration",
+            "photo-video",
+            "front-end",
+            "web"
+          ]
+        }
       ],
-      "cases": [{ "label": "Case study", "url": "/projects/marketgoo/" }]
+      "cases": [
+        {
+          "label": "Case study",
+          "url": "/projects/marketgoo/"
+        }
+      ]
     }
   ]
 }

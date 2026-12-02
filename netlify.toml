@@ -50,3 +50,14 @@
   for = "/llms.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+# CVs tailored to a specific job: unlisted, so keep them (and their PDFs) out of search engines
+[[headers]]
+  for = "/for/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/cv/for/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
