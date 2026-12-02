@@ -1,4 +1,5 @@
-{{- $cv := partial "cv-data.html" . -}}
+{{- /* Same CV as the homepage: data/cv.json with content/_index.md's cv: overrides applied. */ -}}
+{{- $cv := partial "cv-variant.html" . -}}
 # {{ $cv.name }}
 
 > {{ $cv.headline }}
@@ -12,7 +13,7 @@ PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 {{ range where $cv.works "earlier" "!=" true }}
 ### {{ .company }} ({{ .period }})
 {{ .about }}
-{{ range where .points "extra" "!=" true }}
+{{ range .points }}
 - {{ .text }}
 {{- end }}
 {{ end }}
@@ -20,7 +21,7 @@ PDF: https://allanrey.es/cv/Allan-Reyes-CV.pdf
 {{ range where $cv.works "earlier" true }}
 ### {{ .company }} ({{ .period }})
 {{ .about }}
-{{ range where .points "extra" "!=" true }}
+{{ range .points }}
 - {{ .text }}
 {{- end }}
 {{ end }}

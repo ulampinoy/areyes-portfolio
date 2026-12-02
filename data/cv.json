@@ -53,7 +53,7 @@
     {
       "id": "photo-video",
       "title": "Photo and video",
-      "text": "Lightroom, Final Cut Pro, DaVinci Resolve, Screenflow"
+      "text": "Lightroom, Final Cut Pro, DaVinci Resolve, Cavalry, Screenflow"
     },
     {
       "id": "earlier-tools",
@@ -319,7 +319,7 @@
           ]
         },
         {
-          "text": "Designed and implemented the complete UX/UI for the consumer site (packlink.com) and the business app (Packlink Pro).",
+          "text": "Designed and implemented the complete UX/UI for the consumer site (packlink.com), the business app (Packlink Pro) and the back-office app for the Packlink API.",
           "tags": [
             "product",
             "ux",
