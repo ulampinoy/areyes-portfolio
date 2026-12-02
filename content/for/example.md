@@ -1,8 +1,11 @@
 ---
 # Template for a CV tailored to one job. Copy this file, rename it, and set draft: false.
-# The file name becomes the URL (/for/<file-name>/), so use something hard to guess,
-# e.g. acme-brand-lead-7k2q.md. Preview drafts locally with `hugo server -D`.
+# Name the file anything that helps you (e.g. acme-brand-lead.md). The public URL comes from
+# `slug`, a random key, so the link doesn't reveal the company: /for/<slug>/.
+# Make one with: node -e "console.log(require('crypto').randomBytes(10).toString('hex'))"
+# Preview drafts locally with `hugo server -D`.
 draft: true
+slug: 3f9a1c07be52d84e6a10
 title: Brand & Product Design Lead at Example Studio
 company: Example Studio   # shown in the cover note heading: "A note for Example Studio"
 job_url: https://example.com/jobs/brand-product-lead   # for your own reference, not shown

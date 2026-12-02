@@ -249,6 +249,13 @@
             "ui",
             "design-system"
           ]
+        },
+        {
+          "text": "Mentored junior designers and interns.",
+          "tags": [
+            "leadership",
+            "mentoring"
+          ]
         }
       ],
       "cases": []
@@ -274,6 +281,15 @@
             "design-system",
             "front-end"
           ]
+        },
+        {
+          "text": "Worked inside the engineering team with the product owner: validated the technical requirements, then prototyped and usability-tested the flows, from low-fidelity mockups to interactive iterations.",
+          "tags": [
+            "product",
+            "ux",
+            "research"
+          ],
+          "extra": true
         }
       ],
       "cases": [
@@ -312,9 +328,19 @@
           ]
         },
         {
-          "text": "Helped the founders recruit and structure the product team.",
+          "text": "Worked closely with the product owner and UX researchers to prototype and test workflows, including a Packlink Pro onboarding designed to get new business users to their first shipment during sign-up.",
           "tags": [
-            "leadership"
+            "product",
+            "ux",
+            "research"
+          ],
+          "extra": true
+        },
+        {
+          "text": "Helped the founders recruit and structure the product team, and mentored junior designers and interns.",
+          "tags": [
+            "leadership",
+            "mentoring"
           ]
         }
       ],

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if or .IsHome (eq .Section "for") }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}</title>
+  <title>{{ if and (eq .Section "for") .Params.cv.role }}Allan Reyes — {{ .Params.cv.role }}{{ else if or .IsHome (eq .Section "for") }}{{ .Site.Title }}{{ else }}{{ .Title }} — Allan Reyes{{ end }}</title>
   {{ $desc := .Site.Params.description }}{{ with .Params.subtitle }}{{ $desc = . }}{{ end }}
   <meta name="description" content="{{ trim ($desc | plainify) " \n" }}">
   <meta name="color-scheme" content="light dark">
