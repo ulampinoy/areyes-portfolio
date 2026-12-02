@@ -22,7 +22,8 @@ cv:
   profile: >-
     Product designer with 18 years in design and more than a decade in product teams.
     I joined Packlink as its first product designer: I created the brand and the UI design system,
-    designed the consumer site and the business app with the product owner and UX researchers,
+    designed and built the consumer site, the business app and the back-office app for the Packlink API
+    with the product owner and UX researchers,
     and helped the founders build the product team, mentoring junior designers and interns there
     and later at Orbital Ads. At TheMotion I turned a command-line-only API
     into a self-serve web app, and at AirGateway I defined, designed and built BookingPad from scratch.

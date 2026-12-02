@@ -6,6 +6,10 @@ One-page CV and portfolio, built with Hugo and deployed on Netlify.
 - Case studies: `content/projects/`
 - Run locally: `hugo server` (add `-D` to include drafts), then open http://localhost:1313/
 
+The homepage can use the same `cv:` overrides as a tailored CV (see below), in `content/_index.md`.
+Right now it shows the product designer version. Delete that `cv:` block to go back to the full
+master CV, then re-run `node scripts/cv-pdf.mjs` to refresh the master PDF.
+
 ## Tailored CVs
 
 You can publish a version of the CV aimed at one job, at a private link like
