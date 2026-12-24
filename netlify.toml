@@ -1,15 +1,16 @@
+# Astro rebuild — branch builds only until cutover.
+# On master this file still builds Hugo; this version lives on astro-rebuild
+# so Deploy Previews build the Astro site. Merge = cutover, deliberately.
+
 [build]
-  command = "hugo"
-  publish = "public"
+  base = "astro"
+  command = "npm run build"
+  publish = "dist"
 
 [build.environment]
-  # Pinned so local and Netlify builds use the same Hugo. Templates use hugo.Data (Hugo 0.156+).
-  HUGO_VERSION = "0.171.0"
-  # The Netlify Server (AI assistant API) requires Node.js 24+
   NODE_VERSION = "24"
 
 # BookingPad case study is unpublished until the product launches.
-# Temporary (302) so search engines keep the old URL for when it returns.
 [[redirects]]
   from = "/projects/bookingpad/*"
   to = "/projects/airgateway/"
@@ -36,10 +37,7 @@
   to = "/"
   status = 301
 
-[[redirects]]
-  from = "/style-guide/*"
-  to = "/"
-  status = 301
+# /style-guide is a real page again in the rebuild — no redirect.
 
 [[redirects]]
   from = "/cv"
@@ -51,7 +49,7 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
 
-# CVs tailored to a specific job: unlisted, so keep them (and their PDFs) out of search engines
+# Tailored CVs: unlisted, keep out of search engines
 [[headers]]
   for = "/for/*"
   [headers.values]
