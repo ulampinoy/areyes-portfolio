@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { cv } from "../data/cv";
+---
+
+<Base title={`${cv.name} — ${cv.role}`} description={cv.lede}>
+  <header>
+    <h1>{cv.name}</h1>
+    <p>{cv.headline}</p>
+    <p>{cv.lede}</p>
+  </header>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    {
+      cv.roles.map((role) => (
+        <article>
+          <h3>
+            {role.company} · {role.title}
+          </h3>
+          <p>
+            <time>{role.period}</time>
+          </p>
+          <p>{role.summary}</p>
+        </article>
+      ))
+    }
+  </section>
+</Base>
