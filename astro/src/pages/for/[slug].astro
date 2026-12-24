@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import { cv } from "../../data/cv";
+import { variants } from "../../data/variants";
+import { tailoredPoints, tailoredSkills, tailoredWorks, type Variant } from "../../lib/tailor";
+
+export function getStaticPaths() {
+  return variants.map((variant) => ({
+    params: { slug: variant.slug },
+    props: { variant },
+  }));
+}
+
+interface Props {
+  variant: Variant;
+}
+
+const { variant } = Astro.props;
+const works = tailoredWorks(variant.works);
+const earlier = tailoredWorks(variant.earlier);
+const skills = tailoredSkills(variant);
+---
+
+<Base title={`${cv.name} — ${variant.title}`} description={variant.lede}>
+  <header>
+    <h1>{cv.name}</h1>
+    <p>{variant.headline}</p>
+    <p>{variant.intro}</p>
+  </header>
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Profile</h2>
+    <p>{variant.profile}</p>
+  </section>
+
+  {
+    variant.featured && (
+      <section aria-labelledby="featured">
+        <h2 id="featured">{variant.featured.label}</h2>
+        <article>
+          <h3>
+            <a href={variant.featured.url}>{variant.featured.title}</a>
+          </h3>
+          <p>{variant.featured.text}</p>
+        </article>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    {
+      works.map((work) => (
+        <article>
+          <h3>{work.company}</h3>
+          <p>
+            <time>{work.period}</time>
+          </p>
+          <p>{work.about}</p>
+          <ul>
+            {tailoredPoints(work, variant).map((point) => (
+              <li>{point.text}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="earlier">
+    <h2 id="earlier">Earlier</h2>
+    {
+      earlier.map((work) => (
+        <article>
+          <h3>{work.company}</h3>
+          <p>
+            <time>{work.period}</time>
+          </p>
+          <p>{work.about}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    {
+      skills.map((group) => (
+        <article>
+          <h3>{group.title}</h3>
+          <p>{group.text}</p>
+        </article>
+      ))
+    }
+  </section>
+</Base>
