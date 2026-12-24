@@ -1,5 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
+import CvHeader from "../../components/CvHeader.astro";
+import ExperienceList from "../../components/ExperienceList.astro";
+import FeaturedCard from "../../components/FeaturedCard.astro";
+import SkillGroups from "../../components/SkillGroups.astro";
 import { cv } from "../../data/cv";
 import { variants } from "../../data/variants";
 import { tailoredPoints, tailoredSkills, tailoredWorks, type Variant } from "../../lib/tailor";
@@ -16,81 +20,24 @@ interface Props {
 }
 
 const { variant } = Astro.props;
-const works = tailoredWorks(variant.works);
-const earlier = tailoredWorks(variant.earlier);
-const skills = tailoredSkills(variant);
 ---
 
 <Base title={`${cv.name} — ${variant.title}`} description={variant.lede}>
-  <header>
-    <h1>{cv.name}</h1>
-    <p>{variant.headline}</p>
-    <p>{variant.intro}</p>
-  </header>
+  <CvHeader name={cv.name} headline={variant.headline} intro={variant.intro} />
 
   <section aria-labelledby="profile">
     <h2 id="profile">Profile</h2>
     <p>{variant.profile}</p>
   </section>
 
-  {
-    variant.featured && (
-      <section aria-labelledby="featured">
-        <h2 id="featured">{variant.featured.label}</h2>
-        <article>
-          <h3>
-            <a href={variant.featured.url}>{variant.featured.title}</a>
-          </h3>
-          <p>{variant.featured.text}</p>
-        </article>
-      </section>
-    )
-  }
+  {variant.featured && <FeaturedCard {...variant.featured} />}
 
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    {
-      works.map((work) => (
-        <article>
-          <h3>{work.company}</h3>
-          <p>
-            <time>{work.period}</time>
-          </p>
-          <p>{work.about}</p>
-          <ul>
-            {tailoredPoints(work, variant).map((point) => (
-              <li>{point.text}</li>
-            ))}
-          </ul>
-        </article>
-      ))
-    }
-  </section>
-
-  <section aria-labelledby="earlier">
-    <h2 id="earlier">Earlier</h2>
-    {
-      earlier.map((work) => (
-        <article>
-          <h3>{work.company}</h3>
-          <p>
-            <time>{work.period}</time>
-          </p>
-          <p>{work.about}</p>
-        </article>
-      ))
-    }
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    {
-      skills.map((group) => (
-        <article>
-          <h3>{group.title}</h3>
-          <p>{group.text}</p>
-        </article>
-      ))
-    }
-  </section>
+  <ExperienceList
+    id="experience"
+    title="Experience"
+    works={tailoredWorks(variant.works)}
+    pointsFor={(work) => tailoredPoints(work, variant)}
+  />
+  <ExperienceList id="earlier" title="Earlier" works={tailoredWorks(variant.earlier)} />
+  <SkillGroups groups={tailoredSkills(variant)} />
 </Base>

@@ -1,5 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
+import CvHeader from "../components/CvHeader.astro";
+import ExperienceList from "../components/ExperienceList.astro";
+import SkillGroups from "../components/SkillGroups.astro";
 import { cv } from "../data/cv";
 
 const works = cv.works.filter((work) => !work.earlier);
@@ -7,12 +10,7 @@ const earlier = cv.works.filter((work) => work.earlier);
 ---
 
 <Base title={`${cv.name} — ${cv.role}`} description={cv.lede}>
-  <header>
-    <h1>{cv.name}</h1>
-    <p>{cv.headline}</p>
-    <p>{cv.lede}</p>
-    <p>{cv.intro}</p>
-  </header>
+  <CvHeader name={cv.name} headline={cv.headline} intro={cv.intro} />
 
   <section aria-labelledby="profile">
     <h2 id="profile">Profile</h2>
@@ -20,52 +18,7 @@ const earlier = cv.works.filter((work) => work.earlier);
     <p>{cv.toolchain.join(" · ")}</p>
   </section>
 
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    {
-      works.map((work) => (
-        <article>
-          <h3>{work.company}</h3>
-          <p>
-            <time>{work.period}</time>
-          </p>
-          <p>{work.about}</p>
-          <ul>
-            {work.points
-              .filter((point) => !point.extra)
-              .map((point) => (
-                <li>{point.text}</li>
-              ))}
-          </ul>
-        </article>
-      ))
-    }
-  </section>
-
-  <section aria-labelledby="earlier">
-    <h2 id="earlier">Earlier</h2>
-    {
-      earlier.map((work) => (
-        <article>
-          <h3>{work.company}</h3>
-          <p>
-            <time>{work.period}</time>
-          </p>
-          <p>{work.about}</p>
-        </article>
-      ))
-    }
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    {
-      cv.skills.map((group) => (
-        <article>
-          <h3>{group.title}</h3>
-          <p>{group.text}</p>
-        </article>
-      ))
-    }
-  </section>
+  <ExperienceList id="experience" title="Experience" works={works} />
+  <ExperienceList id="earlier" title="Earlier" works={earlier} />
+  <SkillGroups groups={cv.skills} />
 </Base>

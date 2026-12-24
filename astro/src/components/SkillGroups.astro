@@ -1,0 +1,21 @@
+---
+import type { SkillGroup } from "../data/cv";
+
+interface Props {
+  groups: SkillGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
+  {
+    groups.map((group) => (
+      <article>
+        <h3>{group.title}</h3>
+        <p>{group.text}</p>
+      </article>
+    ))
+  }
+</section>
