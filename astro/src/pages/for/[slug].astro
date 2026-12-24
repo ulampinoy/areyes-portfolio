@@ -22,7 +22,7 @@ interface Props {
 const { variant } = Astro.props;
 ---
 
-<Base title={`${cv.name} — ${variant.title}`} description={variant.lede}>
+<Base title={`${cv.name} — ${variant.title}`} description={variant.lede} noindex>
   <CvHeader name={cv.name} headline={variant.headline} intro={variant.intro} />
 
   <section aria-labelledby="profile">
