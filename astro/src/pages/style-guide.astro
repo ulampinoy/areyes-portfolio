@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+
+/* Living style guide — the design system, documented by itself.
+   Tokens are read from tokens.css values; keep this page in sync when
+   tokens change. That discipline is the point. */
+const colors = [
+  ["--color-bg", "#fbfbf9"],
+  ["--color-surface", "#f7f7f5"],
+  ["--color-text", "#0e1118"],
+  ["--color-text-2", "#3c4049"],
+  ["--color-muted", "#6e737c"],
+  ["--color-border", "#e4e6eb"],
+  ["--color-accent", "#4a6da7"],
+  ["--color-accent-warm", "#a3402f"],
+  ["--color-accent-soft", "#e4907f"],
+];
+
+const type = [
+  ["--text-2xl", "2.5rem", "Page title"],
+  ["--text-xl", "1.75rem", "Section title"],
+  ["--text-lg", "1.25rem", "Subsection"],
+  ["--text-base", "1rem", "Body"],
+  ["--text-sm", "0.875rem", "Meta, captions"],
+];
+
+const spacing = ["--space-1", "--space-2", "--space-3", "--space-4", "--space-6", "--space-8", "--space-12", "--space-16"];
+---
+
+<Base title="Style guide — Allan Reyes" description="Design tokens and typography for allanrey.es, documented live.">
+  <header>
+    <h1>Style guide</h1>
+    <p>
+      The design system behind this site: tokens first, components second.
+      Every value below is a CSS custom property in
+      <code>src/styles/tokens.css</code> — change it there and the whole
+      site, including this page, follows.
+    </p>
+  </header>
+
+  <section aria-labelledby="colour">
+    <h2 id="colour">Colour</h2>
+    <ul class="swatches">
+      {
+        colors.map(([token, value]) => (
+          <li>
+            <span class="swatch" style={`background: var(${token})`} />
+            <code>{token}</code>
+            <span>{value}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="typography">
+    <h2 id="typography">Typography</h2>
+    {
+      type.map(([token, size, use]) => (
+        <p style={`font-size: var(${token})`}>
+          {use} — <code>{token}</code> · {size}
+        </p>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="spacing">
+    <h2 id="spacing">Spacing</h2>
+    {
+      spacing.map((token) => (
+        <p>
+          <span class="bar" style={`width: var(${token})`} /> <code>{token}</code>
+        </p>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="principles">
+    <h2 id="principles">Principles</h2>
+    <ul>
+      <li>Semantic HTML first; JavaScript only where interaction earns it.</li>
+      <li>Focus visible, motion respects <code>prefers-reduced-motion</code>.</li>
+      <li>Dark mode follows the system; no trackers, ever.</li>
+      <li>Typed data: a mistyped focus tag fails the build.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .swatches {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-4);
+  }
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .swatch {
+    height: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .bar {
+    display: inline-block;
+    height: 0.75rem;
+    background: var(--color-accent);
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+</style>

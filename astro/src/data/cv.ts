@@ -50,7 +50,7 @@ export interface Cv {
   };
   skills: SkillGroup[];
   education: { title: string; school: string }[];
-  languages: { title: string; text: string; url: string }[];
+  languages: { title: string; text: string; url?: string }[];
   works: Work[];
 }
 
