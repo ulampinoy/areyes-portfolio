@@ -1,0 +1,136 @@
+/* Enhancement layer — current web platform, zero JavaScript.
+   Every feature degrades gracefully: unsupported browsers get the calm site.
+   Imported after base.css. Honours prefers-reduced-motion throughout. */
+
+/* --- Fluid type & colour mixing (2026 baseline) --- */
+:root {
+  --text-2xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+  --accent-tint: color-mix(in oklch, var(--color-accent) 12%, var(--color-bg));
+  --warm-tint: color-mix(in oklch, var(--color-accent-warm) 10%, var(--color-bg));
+  --ring: color-mix(in oklch, var(--color-accent) 55%, transparent);
+}
+
+::selection { background: var(--accent-tint); }
+
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+
+/* --- Cross-document view transitions (Chrome/Edge; Safari 18.2+) --- */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Scroll-driven reveals (no JS, no IntersectionObserver) --- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section, main article, .ask-trigger {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* --- Reading progress, pure CSS scroll timeline --- */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 auto auto 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-warm));
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+    z-index: 10;
+  }
+}
+@keyframes progress { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* --- Interactive polish --- */
+a {
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+button, .ask__chips button {
+  transition: translate 0.15s ease, background-color 0.2s ease;
+}
+button:hover { translate: 0 -1px; }
+button:active { translate: 0 0; }
+
+/* Cards lift with a tinted shadow mixed from the accent */
+main article, main section {
+  border-radius: var(--radius);
+}
+@supports (box-shadow: 0 0 0 color-mix(in oklch, red 10%, transparent)) {
+  main article:hover {
+    box-shadow: 0 12px 32px color-mix(in oklch, var(--color-accent) 14%, transparent);
+  }
+}
+
+/* --- Ask dialog: modern dialog + backdrop, animated entry --- */
+dialog.ask {
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 24px 64px color-mix(in oklch, var(--color-text) 22%, transparent);
+  max-width: min(34rem, calc(100vw - 2rem));
+}
+dialog.ask::backdrop {
+  background: color-mix(in oklch, var(--color-text) 45%, transparent);
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ask[open] { animation: dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; translate: 0 0.75rem; scale: 0.98; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+.ask-trigger__dot {
+  display: inline-block;
+  width: 0.5rem; height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent-warm);
+  margin-right: 0.4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-trigger__dot { animation: pulse 2.4s ease-in-out infinite; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent-warm) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* --- Container queries: components respond to their own width --- */
+main { container-type: inline-size; }
+@container (max-width: 34rem) {
+  h1 { font-size: clamp(2rem, 9cqw, 2.75rem); }
+}
+
+/* --- Print stays clean --- */
+@media print {
+  body::before { display: none; }
+  main section, main article { animation: none; opacity: 1; translate: none; }
+}
