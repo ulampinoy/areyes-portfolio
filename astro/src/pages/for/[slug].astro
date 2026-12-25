@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import CvHeader from "../../components/CvHeader.astro";
+import ExperienceList from "../../components/ExperienceList.astro";
+import FeaturedCard from "../../components/FeaturedCard.astro";
+import SkillGroups from "../../components/SkillGroups.astro";
+import { cv } from "../../data/cv";
+import { variants } from "../../data/variants";
+import { tailoredPoints, tailoredSkills, tailoredWorks, type Variant } from "../../lib/tailor";
+
+export function getStaticPaths() {
+  return variants.map((variant) => ({
+    params: { slug: variant.slug },
+    props: { variant },
+  }));
+}
+
+interface Props {
+  variant: Variant;
+}
+
+const { variant } = Astro.props;
+---
+
+<Base title={`${cv.name} — ${variant.title}`} description={variant.lede} noindex>
+  <CvHeader name={cv.name} headline={variant.headline} intro={variant.intro} />
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Profile</h2>
+    <p>{variant.profile}</p>
+  </section>
+
+  {variant.featured && <FeaturedCard {...variant.featured} />}
+
+  <ExperienceList
+    id="experience"
+    title="Experience"
+    works={tailoredWorks(variant.works)}
+    pointsFor={(work) => tailoredPoints(work, variant)}
+  />
+  <ExperienceList id="earlier" title="Earlier" works={tailoredWorks(variant.earlier)} />
+  <SkillGroups groups={tailoredSkills(variant)} />
+</Base>

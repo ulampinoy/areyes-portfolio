@@ -1,0 +1,46 @@
+name: CI
+
+# Typecheck, tests and build on every push to the rebuild branch and every
+# pull request that touches the Astro site. Production (Hugo on master) is
+# untouched by this workflow.
+on:
+  push:
+    branches: [astro-rebuild]
+    paths: ["astro/**", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["astro/**", ".github/workflows/ci.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astro
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: astro/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npx astro check
+
+      - name: Unit tests
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify key routes built
+        run: |
+          test -f dist/index.html
+          test -f dist/llms.txt
+          test -f dist/style-guide/index.html
+          test -f dist/projects/packlink/index.html
+          ls dist/for/*/index.html

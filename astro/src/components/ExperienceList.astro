@@ -1,0 +1,43 @@
+---
+import type { Point, Work } from "../data/cv";
+
+interface Props {
+  id: string;
+  title: string;
+  works: Work[];
+  pointsFor?: (work: Work) => Point[];
+}
+
+const { id, title, works, pointsFor } = Astro.props;
+const points = (work: Work) =>
+  pointsFor ? pointsFor(work) : work.points.filter((point) => !point.extra);
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  {
+    works.map((work) => (
+      <article>
+        <h3>{work.company}</h3>
+        <p class="period">
+          <time>{work.period}</time>
+        </p>
+        <p>{work.about}</p>
+        {points(work).length > 0 && (
+          <ul>
+            {points(work).map((point) => (
+              <li>{point.text}</li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .period {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+</style>

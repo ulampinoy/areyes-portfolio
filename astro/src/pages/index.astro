@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import CvHeader from "../components/CvHeader.astro";
+import ExperienceList from "../components/ExperienceList.astro";
+import SkillGroups from "../components/SkillGroups.astro";
+import { cv } from "../data/cv";
+
+const works = cv.works.filter((work) => !work.earlier);
+const earlier = cv.works.filter((work) => work.earlier);
+---
+
+<Base title={`${cv.name} — ${cv.role}`} description={cv.lede}>
+  <CvHeader name={cv.name} headline={cv.headline} intro={cv.intro} />
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Profile</h2>
+    <p>{cv.profile}</p>
+    <p>{cv.toolchain.join(" · ")}</p>
+  </section>
+
+  <ExperienceList id="experience" title="Experience" works={works} />
+  <ExperienceList id="earlier" title="Earlier" works={earlier} />
+  <SkillGroups groups={cv.skills} />
+</Base>
