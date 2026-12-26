@@ -1,7 +1,7 @@
 ---
 title: AirGateway
 subtitle: >-
-  The redesign of [airgateway.com](https://airgateway.com/), the official website of AirGateway, a travel distribution platform that gives agencies real-time content from 40+ NDC and low-cost airlines.
+  The redesign of airgateway.com, the official website of AirGateway, a travel distribution platform that gives agencies real-time content from 40+ NDC and low-cost airlines.
 date: '2026-11-25'
 featured: true
 thumb_img_path: /images/airgateway-cover.jpg

@@ -1,0 +1,240 @@
+/* Un-bland layer — Apple macOS page, translated for a CV.
+   Imported after fixes.css, before print.css.
+   Seven moves: claim hero, type as interface, scroll choreography,
+   bento, liquid glass, shrinking sticky nav, restraint. */
+
+/* 7 — Variable font, self-hosted (public/fonts/InterVariable.woff2).
+   One file, optical sizing, no Google tracking. */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("/fonts/InterVariable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-sans: "Inter Variable", ui-sans-system, -apple-system, "Segoe UI", sans-serif;
+}
+body { font-optical-sizing: auto; }
+
+/* 1 — Hero as a claim: bigger, gradient headline, one idea per viewport */
+main > header {
+  min-height: min(78svh, 44rem);
+  align-content: center;
+  border-bottom: none;
+}
+main > header h1 {
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  font-weight: 820;
+  letter-spacing: -0.045em;
+  background: linear-gradient(100deg in oklch,
+    var(--color-text) 20%,
+    var(--color-accent) 62%,
+    var(--color-accent-warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+main > header .headline {
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+main > header .headline::after {
+  content: "";
+  display: block;
+  width: 4.5rem; height: 3px;
+  margin-top: var(--space-4);
+  border-radius: 2px;
+  background: linear-gradient(90deg in oklch, var(--color-accent), var(--color-accent-warm));
+}
+
+/* 2 — Type as interface: weight/size hierarchy, colour rationed */
+main > section > h2 { font-size: 0.8125rem; letter-spacing: 0.22em; }
+main article h3 { font-weight: 720; }
+section[aria-labelledby="profile"] p:first-of-type { font-weight: 480; }
+
+/* 3 — Scroll choreography: monogram shrinks toward the toolbar,
+   sections rise in sequence. Scroll-linked only, never looping. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet__mark {
+      animation: mark-shrink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+      transform-origin: top left;
+    }
+    @keyframes mark-shrink {
+      to { scale: 0.32; opacity: 0.25; translate: -0.5rem -2rem; }
+    }
+    main > section {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes section-rise {
+      from { opacity: 0.25; translate: 0 2.5rem; }
+    }
+  }
+}
+
+/* 4 — Bento: case studies + skills as tinted tiles, bold lead-ins */
+ul.grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+}
+ul.grid > li {
+  grid-column: span 3;
+  padding: var(--space-4);
+  border-radius: calc(var(--radius) * 1.8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: translate 0.3s ease, border-color 0.3s ease;
+}
+ul.grid > li:first-child { grid-column: span 6; }
+ul.grid > li:nth-child(2), ul.grid > li:nth-child(3) { grid-column: span 3; }
+@media (min-width: 56rem) {
+  ul.grid > li:nth-child(n + 4) { grid-column: span 2; }
+}
+@media (max-width: 44rem) {
+  ul.grid > li { grid-column: span 6 !important; }
+}
+ul.grid > li:hover { translate: 0 -3px; border-color: var(--color-accent); }
+ul.grid img {
+  border: none;
+  border-radius: calc(var(--radius) * 1.2);
+  transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+ul.grid > li:hover img { scale: 1.025; }
+ul.grid a span { font-size: var(--text-lg); font-weight: 720; letter-spacing: -0.015em; }
+ul.grid p { color: var(--color-text-2); margin-top: var(--space-2); }
+
+section[aria-labelledby="skills"] article {
+  border-radius: calc(var(--radius) * 1.8);
+  background: var(--color-surface);
+  padding: var(--space-8) var(--space-6);
+}
+section[aria-labelledby="skills"] article h3 { font-size: var(--text-xl); }
+
+/* 5 — Liquid Glass: specular edge + saturation on pill and toolbar */
+.ask-trigger, .toolbar {
+  backdrop-filter: blur(16px) saturate(1.7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, white 55%, transparent),
+    inset 0 -1px 0 color-mix(in oklch, var(--color-text) 6%, transparent),
+    0 12px 34px color-mix(in oklch, var(--color-text) 16%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .ask-trigger, .toolbar {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, white 18%, transparent),
+      0 12px 34px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* 6 — Sticky subnav shrinks on scroll (border already earned in play.css) */
+@supports (animation-timeline: scroll()) {
+  .toolbar {
+    animation: toolbar-edge linear both, toolbar-shrink linear both;
+    animation-timeline: scroll(root), scroll(root);
+    animation-range: 0 120px, 0 320px;
+  }
+  @keyframes toolbar-shrink {
+    to { padding-block: 0.42rem; font-size: 0.78rem; }
+  }
+}
+
+/* Section colour beats + dark end-card footer */
+main > section:nth-of-type(even) {
+  background: var(--color-surface);
+  border-radius: calc(var(--radius) * 2);
+  padding: var(--space-12) clamp(1.25rem, 4vw, 3rem);
+}
+body > footer, main > footer {
+  margin-top: var(--space-16);
+  padding: var(--space-16) clamp(1.25rem, 5vw, 4rem);
+  background: #0e1118;
+  color: #fbfbf9;
+  border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0;
+}
+body > footer a, main > footer a { color: #8fa6d3; }
+
+@media print {
+  main > header { min-height: auto; }
+  main > header h1 { color: #000; background: none; }
+  main > section:nth-of-type(even) { background: none; padding-inline: 0; }
+  body > footer, main > footer { background: none; color: #000; }
+}
+
+/* --- Screenshot pass 2026-12-26 (dark mode) --- */
+/* Gradient was invisible on dark: use luminous accents there */
+@media (prefers-color-scheme: dark) {
+  main > header h1 {
+    background: linear-gradient(100deg in oklch,
+      #fbfbf9 25%, #8fa6d3 62%, #e4907f 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  main > header .headline::after {
+    background: linear-gradient(90deg in oklch, #8fa6d3, #e4907f);
+  }
+  section[aria-labelledby="skills"] article { background: #14161d; }
+}
+/* Timeline entries read as stacked cards: keep the rail, drop the box */
+main article { border-top: none; border-right: none; border-bottom: none; border-radius: 0; }
+section[aria-labelledby="skills"] article { border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 1.8); }
+/* Hero claim: centre the block in its viewport */
+main > header { align-items: center; }
+
+/* --- Projects pass: page-scoped styles outranked the bento --- */
+main ul.grid { grid-template-columns: repeat(6, 1fr) !important; gap: var(--space-4) !important; }
+main ul.grid > li {
+  grid-column: span 2;
+  padding: var(--space-4);
+  border-radius: calc(var(--radius) * 1.8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+main ul.grid > li:first-child { grid-column: span 4; }
+main ul.grid > li:nth-child(2) { grid-column: span 2; }
+@media (max-width: 56rem) {
+  main ul.grid > li, main ul.grid > li:first-child { grid-column: span 3; }
+}
+@media (max-width: 40rem) {
+  main ul.grid > li, main ul.grid > li:first-child { grid-column: span 6; }
+}
+main ul.grid img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+  border: none; border-radius: calc(var(--radius) * 1.2);
+}
+main ul.grid a { text-decoration: none; }
+main ul.grid a span { color: var(--color-text); }
+main ul.grid > li:hover a span { color: var(--color-accent); }
+@media (prefers-color-scheme: dark) {
+  main ul.grid > li { background: #14161d; }
+  main ul.grid > li:hover a span { color: #8fa6d3; }
+}
+
+/* --- Bento cleanup: one span system, claim hero only on CV pages --- */
+main > header:not(:has(.sheet__mark)) { min-height: auto; padding-block: clamp(2rem, 8vh, 5rem) var(--space-8); }
+main ul.grid > li { grid-column: span 2 !important; }
+main ul.grid > li:first-child { grid-column: span 4 !important; }
+main ul.grid > li:nth-child(2) { grid-column: span 2 !important; }
+@media (max-width: 56rem) {
+  main ul.grid > li, main ul.grid > li:first-child { grid-column: span 3 !important; }
+}
+@media (max-width: 40rem) {
+  main ul.grid > li, main ul.grid > li:first-child { grid-column: span 6 !important; }
+}
+
+/* --- Homepage pass: section beats were insetting whole sections --- */
+main > section:nth-of-type(even) {
+  background: none; border-radius: 0; padding: 0;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet__mark { animation-range: 0 90vh; }
+    @keyframes mark-shrink { to { scale: 0.55; opacity: 0.85; translate: 0 -1rem; } }
+  }
+}

@@ -1,0 +1,137 @@
+/* Play layer — ported from the live Hugo site's subtle animations.
+   Monogram draw-and-fill, toolchain type-in, conic "live" dot,
+   toolbar that earns its border on scroll. Imported after design.css. */
+
+@property --spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* --- Hero becomes a sheet head: mark left, words right --- */
+main > header {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr;
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+main > header .sheet__mark { grid-row: 1 / span 3; padding-top: 0.6rem; }
+@media (max-width: 40rem) {
+  main > header { grid-template-columns: 1fr; }
+  main > header .sheet__mark { width: 5.5rem; margin-bottom: var(--space-6); }
+}
+
+/* Monogram: drawn as a line, then filled */
+.monogram { width: 100%; height: auto; overflow: visible; display: block; }
+.monogram path {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  stroke-width: 0.9;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sheet__mark { view-transition-name: monogram; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet__mark .monogram path {
+    animation: draw 2.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+               fill-in 1s 0.9s ease both;
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes fill-in { from { fill: transparent; } }
+}
+
+/* --- Toolchain type-in with blinking cursor --- */
+.toolchain {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-2);
+}
+.toolchain__label { color: var(--color-muted); }
+.toolchain__item { position: relative; }
+.toolchain__item + .toolchain__item::before {
+  content: "+";
+  position: absolute;
+  left: -0.68rem;
+  color: var(--color-accent);
+}
+.toolchain__item:last-of-type { font-weight: 700; color: var(--color-text); }
+.toolchain__cursor {
+  width: 0.55em; height: 1.05em;
+  align-self: center;
+  background: var(--color-accent);
+  margin-left: -0.55rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toolchain__item { animation: type-in 0.01s steps(1) both; animation-delay: calc(1.3s + var(--i) * 0.28s); }
+  .toolchain__cursor { animation: blink 1.05s steps(1) infinite; }
+  @keyframes type-in { from { visibility: hidden; } }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+
+/* --- Ask dot: rotating conic gradient via @property --- */
+.ask-trigger__dot {
+  background: conic-gradient(from var(--spin),
+    var(--color-accent),
+    color-mix(in oklch, var(--color-accent) 20%, var(--color-bg)),
+    var(--color-accent));
+  animation: spin 3.2s linear infinite;
+  box-shadow: none;
+}
+@keyframes spin { to { --spin: 360deg; } }
+
+/* --- Toolbar: frosted, earns its border once you scroll --- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+  font-size: 0.8125rem;
+  background: color-mix(in oklch, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent;
+}
+@supports (animation-timeline: scroll()) {
+  .toolbar {
+    animation: toolbar-edge linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+  @keyframes toolbar-edge { to { border-bottom-color: var(--color-border); } }
+}
+.toolbar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.toolbar__mark { display: inline-block; width: 1.05rem; }
+.toolbar__mark .monogram path { animation: none; stroke: none; }
+.toolbar__links {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.4rem);
+}
+.toolbar__links a { text-decoration: none; color: var(--color-text-2); }
+.toolbar__links a:hover { color: var(--color-accent); }
+.toolbar__links a[aria-current="page"] { color: var(--color-accent); }
+.toolbar__links a[aria-current="page"]::before { content: "*"; }
+@media (max-width: 40rem) { .toolbar__name { display: none; } }
+
+@media print {
+  .toolbar { display: none; }
+  .toolchain__cursor { display: none; }
+}

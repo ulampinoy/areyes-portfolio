@@ -1,4 +1,6 @@
 ---
+import Logo from "./Logo.astro";
+
 interface Props {
   name: string;
   headline: string;
@@ -9,6 +11,7 @@ const { name, headline, intro } = Astro.props;
 ---
 
 <header>
+  <div class="sheet__mark"><Logo /></div>
   <h1>{name}</h1>
   <p class="headline">{headline}</p>
   <p>{intro}</p>

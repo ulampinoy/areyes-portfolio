@@ -15,7 +15,16 @@ const earlier = cv.works.filter((work) => work.earlier);
   <section aria-labelledby="profile">
     <h2 id="profile">Profile</h2>
     <p>{cv.profile}</p>
-    <p>{cv.toolchain.join(" · ")}</p>
+
+    <p class="toolchain">
+      <span class="toolchain__label">// any tool at hand</span>
+      {cv.toolchain.map((tool, i) => (
+        <span class="toolchain__item" style={`--i:${i}`}>
+          {tool}
+        </span>
+      ))}
+      <span class="toolchain__cursor" aria-hidden="true"></span>
+    </p>
   </section>
 
   <ExperienceList id="experience" title="Experience" works={works} />

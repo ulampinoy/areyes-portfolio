@@ -1,0 +1,95 @@
+/* Theme switcher — manual light/dark over the system preference.
+   Imported LAST (after print.css is fine; print rules still win there).
+   Default (no data-theme): follows prefers-color-scheme via tokens.css.
+   data-theme="light" | "dark": forced, persisted in localStorage. */
+
+/* --- Forced dark (same values as tokens.css dark block) --- */
+:root[data-theme="dark"] {
+  --color-bg: #0e1118;
+  --color-surface: #101218;
+  --color-surface-2: #2a2e38;
+  --color-text: #fbfbf9;
+  --color-text-2: #e4e6eb;
+  --color-muted: #b9bdc6;
+  --color-faint: #8a909b;
+  --color-border: #2a2e38;
+  --color-border-strong: #3c4049;
+  color-scheme: dark;
+}
+
+/* --- Forced light (same values as tokens.css root) --- */
+:root[data-theme="light"] {
+  --color-bg: #fbfbf9;
+  --color-surface: #f7f7f5;
+  --color-surface-2: #f2f3f1;
+  --color-text: #0e1118;
+  --color-text-2: #3c4049;
+  --color-muted: #6e737c;
+  --color-faint: #8a909b;
+  --color-border: #e4e6eb;
+  --color-border-strong: #dcdee1;
+  color-scheme: light;
+}
+:root:not([data-theme]) { color-scheme: light dark; }
+
+/* --- Dark-specific accents from unbland.css, keyed to forced dark --- */
+:root[data-theme="dark"] main > header h1 {
+  background: linear-gradient(100deg in oklch, #fbfbf9 25%, #8fa6d3 62%, #e4907f 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+:root[data-theme="dark"] main > header .headline::after {
+  background: linear-gradient(90deg in oklch, #8fa6d3, #e4907f);
+}
+:root[data-theme="dark"] section[aria-labelledby="skills"] article,
+:root[data-theme="dark"] main ul.grid > li { background: #14161d; }
+:root[data-theme="dark"] main ul.grid > li:hover a span { color: #8fa6d3; }
+:root[data-theme="dark"] .ask-trigger,
+:root[data-theme="dark"] .toolbar {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, white 18%, transparent),
+    0 12px 34px rgb(0 0 0 / 0.45);
+}
+
+/* --- Forced light must also undo the media-query dark accents --- */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="light"] main > header h1 {
+    background: linear-gradient(100deg in oklch,
+      var(--color-text) 20%, var(--color-accent) 62%, var(--color-accent-warm) 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  :root[data-theme="light"] main > header .headline::after {
+    background: linear-gradient(90deg in oklch, var(--color-accent), var(--color-accent-warm));
+  }
+  :root[data-theme="light"] section[aria-labelledby="skills"] article,
+  :root[data-theme="light"] main ul.grid > li { background: var(--color-surface); }
+  :root[data-theme="light"] main ul.grid > li:hover a span { color: var(--color-accent); }
+}
+
+/* --- The toggle button (sits in the toolbar) --- */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: inherit; font-family: var(--font-mono); font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-bg) 70%, transparent);
+  color: var(--color-text-2);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Smooth the flip, respect reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  body, .toolbar, .ask-trigger, main ul.grid > li,
+  section[aria-labelledby="skills"] article {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+}
+@media print { .theme-toggle { display: none; } }
+
+/* Toolbar: keep toggle on the same row as the links */
+.toolbar { flex-wrap: nowrap; }
+.toolbar__links { flex-wrap: nowrap; align-items: center; }
+.theme-toggle { flex: none; margin-left: clamp(0.6rem, 2vw, 1.4rem); }

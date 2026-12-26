@@ -1,0 +1,38 @@
+---
+// Light/dark switcher. Default follows the system; a click forces
+// the opposite and persists it. The no-FOUC script lives in Base.astro.
+---
+
+<button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+  <span aria-hidden="true" data-theme-icon>◐</span><span data-theme-label>dark</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const label = btn?.querySelector("[data-theme-label]");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const current = () =>
+    root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+
+  const render = () => {
+    const theme = current();
+    if (label) label.textContent = theme === "dark" ? "light" : "dark";
+    btn?.setAttribute("aria-pressed", String(theme === "dark"));
+    btn?.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+    );
+  };
+
+  btn?.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+    render();
+  });
+
+  systemDark.addEventListener("change", render);
+  render();
+</script>
