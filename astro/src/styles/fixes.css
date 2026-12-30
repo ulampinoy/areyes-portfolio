@@ -1,0 +1,56 @@
+/* Polish fixes from the first full-page screenshot. Imported after play.css. */
+
+/* Timeline styling belongs to Experience/Earlier only, not Skills cards */
+section[aria-labelledby="skills"] article {
+  border-left: 1px solid var(--color-border);
+  padding-left: var(--space-6);
+}
+section[aria-labelledby="skills"] article::before { content: none; }
+section[aria-labelledby="skills"] article:hover {
+  background: color-mix(in oklch, var(--color-surface) 70%, transparent);
+  border-color: var(--color-accent);
+}
+
+/* Hover tint: a whisper, not a wash */
+main article:hover {
+  background: color-mix(in oklch, var(--color-accent) 5%, transparent);
+}
+
+/* Ask pill: guarantee contrast whatever the cascade did */
+.ask-trigger {
+  background: color-mix(in oklch, var(--color-bg) 88%, transparent);
+  color: var(--color-text);
+}
+.ask-trigger .ask-trigger__dot { flex: none; }
+
+/* Toolbar sits above the progress hairline */
+.toolbar { z-index: 30; }
+body::before { z-index: 40; }
+
+/* Skills cards: two-up on wide screens */
+@media (min-width: 56rem) {
+  section[aria-labelledby="skills"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  section[aria-labelledby="skills"] > h2 { grid-column: 1 / -1; }
+}
+/* Fixes from style-guide + projects screenshots. Imported after polish.css. */
+
+/* Sheet-head grid only when the monogram is present (CV pages),
+   not on plain page headers like Style guide / Projects */
+main > header:not(:has(.sheet__mark)) { display: block; }
+main > header:not(:has(.sheet__mark)) h1 { max-width: 12ch; }
+main > header:not(:has(.sheet__mark)) p { max-width: 44rem; font-size: var(--text-lg); }
+
+/* Token playground stays inside the measure */
+.playground { max-width: 100%; margin-top: var(--space-16); }
+
+/* Project cards: uniform image ratio, tidy titles */
+main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}

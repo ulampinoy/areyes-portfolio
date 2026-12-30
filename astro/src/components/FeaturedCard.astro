@@ -1,0 +1,32 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  url: string;
+}
+
+const { label, title, text, url } = Astro.props;
+---
+
+<section aria-labelledby="featured">
+  <h2 id="featured">{label}</h2>
+  <article class="card">
+    <h3>
+      <a href={url}>{title}</a>
+    </h3>
+    <p>{text}</p>
+  </article>
+</section>
+
+<style>
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-6);
+  }
+  .card h3 {
+    margin-top: 0;
+  }
+</style>

@@ -1,0 +1,51 @@
+/* Design tokens — single source for colour, type, spacing.
+   Palette carried over from the Hugo site (static/css/cv.css). */
+:root {
+  --color-bg: #fbfbf9;
+  --color-surface: #f7f7f5;
+  --color-surface-2: #f2f3f1;
+  --color-text: #0e1118;
+  --color-text-2: #3c4049;
+  --color-muted: #6e737c;
+  --color-faint: #8a909b;
+  --color-border: #e4e6eb;
+  --color-border-strong: #dcdee1;
+  --color-accent: #4a6da7;
+  --color-accent-warm: #a3402f;
+  --color-accent-soft: #e4907f;
+
+  --font-sans: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius: 0.75rem;
+  --measure: 44rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e1118;
+    --color-surface: #101218;
+    --color-surface-2: #2a2e38;
+    --color-text: #fbfbf9;
+    --color-text-2: #e4e6eb;
+    --color-muted: #b9bdc6;
+    --color-faint: #8a909b;
+    --color-border: #2a2e38;
+    --color-border-strong: #3c4049;
+  }
+}

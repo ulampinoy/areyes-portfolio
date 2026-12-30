@@ -1,0 +1,49 @@
+/* Print — recruiters print. The PDF is a first-class output. */
+@media print {
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #000000;
+    --color-text-2: #222222;
+    --color-muted: #555555;
+    --color-border: #cccccc;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 22pt;
+  }
+
+  h2 {
+    font-size: 13pt;
+    margin-top: 18pt;
+    break-after: avoid;
+  }
+
+  h3 {
+    break-after: avoid;
+  }
+
+  article,
+  li {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @page {
+    margin: 16mm 14mm;
+  }
+}

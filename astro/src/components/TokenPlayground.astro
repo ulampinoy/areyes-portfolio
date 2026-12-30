@@ -1,0 +1,99 @@
+---
+/* Live design-token playground for /style-guide.
+   One tiny island: drag the accent hue and the whole page re-themes,
+   because every tint, ring and shadow is color-mix() from the accent.
+   Persists nothing; a reset returns the house palette. */
+---
+
+<section class="playground" aria-labelledby="playground-title">
+  <h2 id="playground-title">Try the tokens</h2>
+  <p>
+    This site's colour system is two accents and a set of neutrals. Every tint,
+    focus ring and shadow is derived with <code>color-mix(in oklch, …)</code>,
+    so one variable re-themes the page. Drag it.
+  </p>
+
+  <label class="playground__row">
+    <span>Accent hue</span>
+    <input type="range" id="pg-hue" min="0" max="360" value="258" />
+    <output id="pg-hue-out" for="pg-hue">258°</output>
+  </label>
+
+  <label class="playground__row">
+    <span>Corner radius</span>
+    <input type="range" id="pg-radius" min="0" max="24" value="12" />
+    <output id="pg-radius-out" for="pg-radius">12px</output>
+  </label>
+
+  <label class="playground__row">
+    <span>Measure</span>
+    <input type="range" id="pg-measure" min="36" max="52" value="44" />
+    <output id="pg-measure-out" for="pg-measure">44rem</output>
+  </label>
+
+  <button type="button" id="pg-reset">Reset to house palette</button>
+</section>
+
+<style>
+  .playground {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-6);
+    background: var(--accent-tint, var(--color-surface));
+  }
+  .playground__row {
+    display: grid;
+    grid-template-columns: 9rem 1fr 4rem;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .playground input[type="range"] { accent-color: var(--color-accent); width: 100%; }
+  .playground output { font-family: var(--font-mono); text-align: right; }
+  #pg-reset {
+    margin-top: var(--space-4);
+    font: inherit;
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const bind = (id: string, apply: (v: number) => string) => {
+    const input = document.getElementById(id) as HTMLInputElement;
+    const out = document.getElementById(`${id}-out`) as HTMLOutputElement;
+    input.addEventListener("input", () => { out.value = apply(Number(input.value)); });
+    return input;
+  };
+
+  const hue = bind("pg-hue", (v) => {
+    root.style.setProperty("--color-accent", `oklch(0.55 0.12 ${v})`);
+    return `${v}°`;
+  });
+  const radius = bind("pg-radius", (v) => {
+    root.style.setProperty("--radius", `${v}px`);
+    return `${v}px`;
+  });
+  const measure = bind("pg-measure", (v) => {
+    root.style.setProperty("--measure", `${v}rem`);
+    return `${v}rem`;
+  });
+
+  document.getElementById("pg-reset")?.addEventListener("click", () => {
+    root.style.removeProperty("--color-accent");
+    root.style.removeProperty("--radius");
+    root.style.removeProperty("--measure");
+    hue.value = "258"; radius.value = "12"; measure.value = "44";
+    for (const id of ["pg-hue-out", "pg-radius-out", "pg-measure-out"]) {
+      const out = document.getElementById(id) as HTMLOutputElement;
+      out.value = id === "pg-hue-out" ? "258°" : id === "pg-radius-out" ? "12px" : "44rem";
+    }
+  });
+</script>

@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Base title={`${project.data.title} — Allan Reyes`} description={project.data.subtitle}>
+  <article>
+    <header>
+      <h1>{project.data.title}</h1>
+      <p>{project.data.subtitle}</p>
+      {
+        project.data.thumb_img_path && (
+          <img src={project.data.thumb_img_path} alt="" loading="lazy" />
+        )
+      }
+    </header>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  article :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+</style>
